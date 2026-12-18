@@ -392,3 +392,41 @@ This implementation record does not modify the experimental hypotheses, partitio
 No classifier training or calibration experiments have been performed.
 
 Protocol status remains unlocked, pending subsequent implementation, validation, and team approval.
+
+## Backbone Implementation Record — 2026-12-18
+
+The CIFAR-10-adapted ResNet-18 backbone has been implemented in `src/model.py` according to the planned architecture.
+
+Implementation decisions:
+
+- Random initialization without pretrained weights.
+- A 3 × 3 first convolution with stride 1 and padding 1.
+- Kaiming normal initialization for the replacement convolution.
+- Removal of initial max pooling.
+- Ten raw output logits.
+- Explicit float32 input and output validation.
+- Caller-controlled random seeds, device placement, and execution mode.
+
+Local verification results:
+
+- Total parameters: 11,173,962.
+- Trainable parameters: 11,173,962.
+- Gradient-receiving parameter tensors: 62 out of 62.
+- Initialization reproducibility verified for seeds 42, 123, and 2026.
+- Real data integration: 32 clean images and 32 valid logit records.
+- Model test suite: 192 passed.
+- Full project regression suite: 828 passed.
+
+All verification was performed in the local CPU environment.
+
+No optimizer updates, actual training runs, trained checkpoint generation, or official test model evaluation were performed.
+
+All actual backbone training, including the two-epoch pilot and the full three-seed experiments, will be performed in a GPU-enabled Google Colab environment.
+
+The planned scientific training configuration remains unchanged.
+
+The GPU environment, pilot scheduler configuration, checkpoint persistence, and training resume behavior must be validated before full training.
+
+Protocol status: Unlocked.
+
+Team review and shared foundation approval remain pending.

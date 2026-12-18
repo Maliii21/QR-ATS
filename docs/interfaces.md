@@ -462,3 +462,77 @@ All 636 automated regression tests passed.
 The complete implementation and reproduction instructions are documented in `docs/data_pipeline.md`.
 
 GPU validation, corrupted-image integration, final protocol locking, and team approval remain pending.
+
+## 20. Backbone Model Interface
+
+Implementation: `src/model.py`
+
+Configuration: `configs/backbone.yaml`
+
+Detailed documentation: `docs/backbone.md`
+
+### 20.1 Public Functions
+
+| Function | Responsibility |
+|---|---|
+| load_model_config | Load and validate architecture settings |
+| build_model | Construct an independent CIFAR-10 ResNet-18 |
+| validate_model_input_batch | Validate batched model inputs |
+| validate_model_logits | Validate batched PyTorch logits |
+| forward_logits | Execute a validated forward pass |
+
+### 20.2 Model Input Contract
+
+- Type: PyTorch Tensor.
+- Shape: (B, 3, 32, 32).
+- Data type: torch.float32.
+- Batch size: Positive.
+- Memory layout: Contiguous.
+- Values: Finite.
+- Channel order: RGB.
+- Normalization: Training-only statistics applied by the data pipeline.
+
+The backbone must not apply additional normalization.
+
+### 20.3 Model Output Contract
+
+- Type: PyTorch Tensor.
+- Shape: (B, 10).
+- Data type: torch.float32.
+- Values: Finite raw logits.
+- Class order: Shared CIFAR-10 class map.
+- Device: Same as the input tensor.
+
+Softmax and temperature scaling are external to the backbone.
+
+### 20.4 Model Lifecycle
+
+The model factory returns a randomly initialized model with trainable parameters.
+
+The caller is responsible for seed initialization, device placement, training mode, evaluation mode, gradient context, checkpoint loading, and parameter freezing.
+
+For experimental logit extraction, the selected trained backbone must be frozen and placed in evaluation mode.
+
+All calibration methods within a model seed must use the same frozen backbone checkpoint.
+
+### 20.5 Cache Compatibility
+
+Individual output vectors must be converted to NumPy float32 arrays of shape (10,) before constructing logit cache records.
+
+The existing logit record contract and unique key definition remain unchanged.
+
+The canonical metadata field name is `family`.
+
+### 20.6 Validation Status
+
+The backbone interface passed local CPU architecture, input/output, gradient flow, reproducibility, and real data integration tests.
+
+All 192 model tests and all 828 project-wide tests passed.
+
+The real data integration test processed 32 clean images from the four authorized training-origin splits.
+
+No official test images were processed during model integration.
+
+GPU validation, corrupted-image integration, trained checkpoint generation, and experimental logit extraction remain pending.
+
+This interface remains subject to team review before the shared foundation is approved.
