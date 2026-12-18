@@ -1,3 +1,4 @@
 # Preserve reproducibility artifact line endings
 manifests/split_ids.csv text eol=lf
 manifests/split_metadata.json text eol=lf
+manifests/normalization.json text eol=lf

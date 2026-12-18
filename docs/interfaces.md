@@ -386,3 +386,79 @@ Any change to the fixed manifest requires explicit team review and corresponding
 Implementation status: Completed and locally validated.
 
 Team approval status: Pending.
+
+## 19. Implemented Data Pipeline Interfaces
+
+Implementation module: `src/data.py`.
+
+### 19.1 Public functions and classes
+
+| Interface | Responsibility |
+|---|---|
+| load_split_manifest | Load and validate the fixed split manifest |
+| get_split_records | Select records belonging to an authorized partition |
+| load_normalization | Load and validate training-only normalization metadata |
+| RawCIFAR10Dataset | Return raw RGB images and stable metadata |
+| load_preprocessing_config | Load and validate preprocessing settings |
+| build_transform | Construct split-specific preprocessing |
+| transform_image | Convert a validated raw RGB image to a model-input tensor |
+| validate_model_input | Validate individual model-input tensors |
+| ModelReadyCIFAR10Dataset | Return normalized tensors and metadata |
+| validate_model_record | Validate individual model-ready records |
+| load_dataloader_config | Validate DataLoader configuration |
+| build_dataloader | Construct reproducible clean-data loaders |
+| validate_model_batch | Validate clean model-input batches |
+
+### 19.2 Raw image consumption
+
+Corruption generation and quality-feature extraction must consume raw RGB images rather than normalized model-input tensors.
+
+The raw image field is image_rgb.
+
+Raw images have shape (32, 32, 3), RGB channel order, and uint8 dtype.
+
+Corrupted records must preserve their original source_id, split, and label.
+
+The canonical corruption-family field is family.
+
+### 19.3 Classifier input consumption
+
+The model-ready image field is image.
+
+Individual model inputs have shape (3, 32, 32).
+
+Batched model inputs have shape (B, 3, 32, 32).
+
+Model inputs must be finite, contiguous float32 tensors.
+
+Labels must be int64 tensors when batched.
+
+The classifier must consume the image tensor and produce raw logits in the shared class order.
+
+### 19.4 Reproducibility and access restrictions
+
+The registered classifier seeds are 42, 123, and 2026.
+
+The classifier_train DataLoader uses seeded random sampling.
+
+All other authorized clean-data loaders use fixed manifest ordering.
+
+No authorized image is discarded through drop_last.
+
+Official test image access is blocked by the current dataset and DataLoader interfaces.
+
+Batch validation must be explicitly invoked by the consuming training or extraction pipeline.
+
+The current clean-data batch validator must not be used unchanged for corrupted-image batches.
+
+### 19.5 Implementation validation
+
+The complete real-data pipeline audit processed all 50,000 authorized images across 393 batches.
+
+No missing source IDs, duplicate source IDs, cross-split overlaps, label mismatches, or invalid tensors were detected.
+
+All 636 automated regression tests passed.
+
+The complete implementation and reproduction instructions are documented in `docs/data_pipeline.md`.
+
+GPU validation, corrupted-image integration, final protocol locking, and team approval remain pending.

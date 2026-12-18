@@ -169,7 +169,36 @@ Dataset preparation and integrity verification do not constitute model evaluatio
 - Manifest reproducibility verification: Passed.
 - Independent manifest validation: Passed.
 - CIFAR-10-C preparation: Pending.
-- Training-only normalization statistics: Pending.
-- DataLoader implementation: Pending.
+- Training-only normalization statistics: Completed and validated.
+- DataLoader implementation: Completed and validated.
 - Model training and evaluation: Not started.
 - Experimental protocol locking: Pending.
+
+## Data Pipeline Implementation Status
+
+The clean CIFAR-10 data pipeline has been implemented and locally validated.
+
+Completed components include:
+
+- Fixed stratified split manifest.
+- Training-only RGB normalization statistics.
+- Validated raw dataset interface.
+- Split-specific preprocessing.
+- Model-ready dataset interface.
+- Reproducible clean-data DataLoaders.
+- Automated contract and integration tests.
+- Complete real-data pipeline audit.
+
+Normalization metadata is stored in `manifests/normalization.json`.
+
+The final pipeline audit processed all 50,000 authorized training-origin images with no missing source IDs, duplicate source IDs, cross-split overlaps, or label mismatches.
+
+Official test image access remains blocked by the current data-loading interfaces.
+
+All 636 automated regression tests passed.
+
+For implementation details and reproduction commands, see `docs/data_pipeline.md`.
+
+Raw dataset files remain excluded from version control.
+
+CIFAR-10-C preparation, classifier training, calibration experiments, dataset usage-term verification, and final protocol locking remain pending.

@@ -1,0 +1,33 @@
+{
+    "dataset": "CIFAR-10",
+    "source_split": "classifier_train",
+    "num_images": 40000,
+    "pixels_per_channel": 40960000,
+    "channel_order": [
+        "R",
+        "G",
+        "B"
+    ],
+    "input_range": [
+        0.0,
+        1.0
+    ],
+    "raw_dtype": "uint8",
+    "accumulation_dtype": "float64",
+    "model_input_dtype": "float32",
+    "standard_deviation": "population",
+    "augmentation_applied": false,
+    "chunk_size": 512,
+    "numpy_version": "2.4.6",
+    "mean": [
+        0.49119077598422173,
+        0.48197668562346835,
+        0.4462257262944242
+    ],
+    "std": [
+        0.24708890988402835,
+        0.2435615974379571,
+        0.2618194366558455
+    ],
+    "split_manifest_sha256": "a055613b77ac9ae9df31c6e37ac229ce3083797c0a2cefc3a696b04b9bf268b6"
+}

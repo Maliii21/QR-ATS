@@ -362,3 +362,33 @@ No changes were made to the planned split sizes, model seeds, calibration method
 No model training or evaluation was performed.
 
 The experimental protocol remains unlocked pending completion of the required implementation and team approval gates.
+
+### Data Pipeline Implementation Record — 2026-12-18
+
+The clean CIFAR-10 data pipeline has been implemented and locally validated.
+
+The original fixed stratified split manifest remains unchanged.
+
+Normalization statistics were computed exclusively from the 40,000 classifier_train images, without augmentation or test-set information.
+
+Random crop and horizontal flip are restricted to classifier_train.
+
+Classifier validation and calibration partitions use deterministic preprocessing and the same fixed training-only normalization statistics.
+
+The complete real-data audit processed 50,000 authorized images across 393 batches using seed 42 and CPU execution.
+
+All authorized source IDs were observed exactly once. No cross-split source-ID overlaps, label mismatches, missing records, or invalid tensors were detected.
+
+Official test image access was blocked during the data pipeline audit.
+
+Same-seed training-batch reproducibility and deterministic evaluation ordering were verified in the local CPU environment.
+
+The full automated regression suite passed 636 tests.
+
+The data pipeline implementation is documented in `docs/data_pipeline.md`.
+
+This implementation record does not modify the experimental hypotheses, partition assignments, registered model seeds, calibration objectives, or final evaluation protocol.
+
+No classifier training or calibration experiments have been performed.
+
+Protocol status remains unlocked, pending subsequent implementation, validation, and team approval.
