@@ -1,4 +1,3 @@
-
 {
     "dataset_name": "CIFAR-10",
     "dataset_variant": "python",
@@ -10,13 +9,13 @@
         "license_status": "pending_verification"
     },
     "archive": {
-    "filename": "cifar-10-python.tar.gz",
-    "size_bytes": 170498071,
-    "expected_md5": "c58f30108f718f92721af3b95e74349a",
-    "observed_md5": "c58f30108f718f92721af3b95e74349a",
-    "observed_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
-    "md5_verified": true
-},
+        "filename": "cifar-10-python.tar.gz",
+        "size_bytes": 170498071,
+        "expected_md5": "c58f30108f718f92721af3b95e74349a",
+        "observed_md5": "c58f30108f718f92721af3b95e74349a",
+        "observed_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+        "md5_verified": true
+    },
     "specifications": {
         "total_images": 60000,
         "official_train_images": 50000,
@@ -50,7 +49,8 @@
         "calibrator_dev": 1000,
         "test": 10000,
         "manifest": "manifests/split_ids.csv",
-        "generated": false
+        "generated": true,
+        "manifest_sha256": "a055613b77ac9ae9df31c6e37ac229ce3083797c0a2cefc3a696b04b9bf268b6"
     },
     "verification": {
         "archive_md5": true,
@@ -59,11 +59,14 @@
         "image_dtype": true,
         "class_map": true,
         "training_class_distribution": true,
-        "raw_data_git_protection": true
+        "raw_data_git_protection": true,
+        "split_manifest": true,
+        "split_disjointness": true,
+        "split_label_alignment": true
     },
     "status": {
         "download_completed": true,
-        "split_manifest_generated": false,
+        "split_manifest_generated": true,
         "cifar10c_prepared": false,
         "model_training_started": false,
         "model_evaluation_performed": false,

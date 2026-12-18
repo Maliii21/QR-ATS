@@ -45,21 +45,65 @@ The archive MD5 matched the expected reference value. The SHA256 checksum was ca
 
 Dataset integrity, image dimensions, image data types, training class distribution, and class ordering were successfully verified.
 
-## 5. Planned Dataset Partitions
+## 5. Fixed Dataset Partitions
 
-| Split | Number of original images |
-|---|---:|
-| classifier_train | 40,000 |
-| classifier_val | 5,000 |
-| calibrator_fit | 4,000 |
-| calibrator_dev | 1,000 |
-| test | 10,000 |
+The original CIFAR-10 training set has been partitioned using a deterministic class-wise stratified splitting algorithm.
 
-The first four partitions will be generated exclusively from the official training set using a fixed stratified split with seed 2026.
+| Split | Total images | Images per class |
+|---|---:|---:|
+| classifier_train | 40,000 | 4,000 |
+| classifier_val | 5,000 | 500 |
+| calibrator_fit | 4,000 | 400 |
+| calibrator_dev | 1,000 | 100 |
+| test | 10,000 | 1,000 |
+| Total | 60,000 | 6,000 |
 
-The official test set remains separate and is reserved for final evaluation after protocol locking.
+### Splitting Configuration
 
-The actual split manifest has not yet been generated at this preparation stage.
+- Split seed: 2026
+- Stratified splitting: Enabled
+- Algorithm: Class-wise NumPy random permutation
+- NumPy version: 2.4.6
+- Torchvision version: 0.29.2+cpu
+- Manifest: `manifests/split_ids.csv`
+- Metadata: `manifests/split_metadata.json`
+- Manifest encoding: UTF-8
+- Line endings: LF
+- Manifest size: 1,710,022 bytes
+- Total records: 60,000
+
+### Manifest SHA256
+
+`a055613b77ac9ae9df31c6e37ac229ce3083797c0a2cefc3a696b04b9bf268b6`
+
+### Validation Results
+
+- Unique source identifiers: 60,000
+- Duplicate source identifiers: 0
+- Missing source identifiers: 0
+- Cross-split overlaps: 0
+- Pairwise disjointness comparisons: 10
+- Original label alignment: Passed
+- Class balance verification: Passed
+- Official test isolation: Passed
+- Manifest checksum verification: Passed
+- Repeated generation reproducibility: Passed
+- Independent manifest validation: Passed
+
+### Reproduction
+
+From the project root, execute:
+
+```bash
+python -m scripts.create_splits
+python -m scripts.validate_splits
+```
+
+The generation script verifies existing artifacts and refuses to overwrite differing split files.
+
+The same fixed partitions must be used for all classifier seeds, calibration methods, corruption families, and evaluation experiments.
+
+The official test set remains reserved for final evaluation after protocol locking. No model training or evaluation was performed during manifest preparation.
 
 ## 6. Reproduction Instructions
 
@@ -121,6 +165,11 @@ Dataset preparation and integrity verification do not constitute model evaluatio
 - Training class distribution validation: Passed.
 - Class map validation: Passed.
 - Raw data Git protection: Verified.
-- Stratified split generation: Pending.
+- Stratified split generation: Completed.
+- Manifest reproducibility verification: Passed.
+- Independent manifest validation: Passed.
 - CIFAR-10-C preparation: Pending.
+- Training-only normalization statistics: Pending.
+- DataLoader implementation: Pending.
 - Model training and evaluation: Not started.
+- Experimental protocol locking: Pending.

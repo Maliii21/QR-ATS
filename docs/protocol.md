@@ -328,3 +328,37 @@ Final tables and figures must be generated programmatically from recorded experi
 | 1.0-draft | Initial experimental protocol | Pending team review |
 
 No experimental results have been produced under this protocol yet.
+
+## Dataset Partition Implementation Record
+
+Date: 2026-12-18
+
+The planned CIFAR-10 stratified partitioning procedure has been implemented using the fixed split seed 2026.
+
+The generated manifest contains 60,000 unique source identifiers covering the complete original CIFAR-10 dataset.
+
+All planned split sizes and per-class counts were satisfied.
+
+Independent validation confirmed:
+
+- Zero duplicate source identifiers.
+- Zero missing source identifiers.
+- Zero cross-split overlaps.
+- Correct original label alignment.
+- Correct official test isolation.
+- Successful manifest checksum verification.
+- Reproducible generation within the configured environment.
+
+Canonical manifest:
+
+`manifests/split_ids.csv`
+
+SHA256:
+
+`a055613b77ac9ae9df31c6e37ac229ce3083797c0a2cefc3a696b04b9bf268b6`
+
+No changes were made to the planned split sizes, model seeds, calibration methodology, hypotheses, or evaluation criteria.
+
+No model training or evaluation was performed.
+
+The experimental protocol remains unlocked pending completion of the required implementation and team approval gates.

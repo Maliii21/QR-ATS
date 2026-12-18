@@ -305,3 +305,84 @@ Run the interface tests using:
 ```bash
 python -m pytest -q
 ```
+
+## 18. Fixed Split Manifest Contract
+
+### 18.1 Canonical Artifacts
+
+The canonical dataset partition artifacts are:
+
+- `manifests/split_ids.csv`
+- `manifests/split_metadata.json`
+- `manifests/class_map.json`
+- `manifests/dataset_metadata.json`
+
+All project components must use the same source assignments.
+
+### 18.2 Manifest Schema
+
+The CSV manifest contains exactly three columns:
+
+| Field | Type | Description |
+|---|---|---|
+| source_id | string | Stable original CIFAR-10 image identifier |
+| split | string | Assigned dataset partition |
+| label | integer | Original class index from 0 to 9 |
+
+The source identifier is derived from the original dataset index, not from a shuffled DataLoader position.
+
+Training source identifiers range from `train:00000` to `train:49999`.
+
+Official test source identifiers range from `test:00000` to `test:09999`.
+
+### 18.3 Fixed Partition Counts
+
+| Split | Records |
+|---|---:|
+| classifier_train | 40,000 |
+| classifier_val | 5,000 |
+| calibrator_fit | 4,000 |
+| calibrator_dev | 1,000 |
+| test | 10,000 |
+
+Split seed: 2026.
+
+These assignments remain identical across model seeds 42, 123, and 2026.
+
+### 18.4 Manifest Integrity
+
+The canonical manifest SHA256 is:
+
+`a055613b77ac9ae9df31c6e37ac229ce3083797c0a2cefc3a696b04b9bf268b6`
+
+The manifest contains 60,000 unique source identifiers with no missing identifiers or cross-split overlaps.
+
+Independent validation against the original CIFAR-10 labels has passed.
+
+The manifest uses UTF-8 encoding and LF line endings. Git attributes preserve the required line endings across operating systems.
+
+### 18.5 Component Integration Rules
+
+- Dataset loaders must select original images according to the manifest.
+- Corrupted images must inherit the source identifier, split, and label of their original image.
+- Logit records must preserve the manifest source assignments.
+- Quality feature records must preserve the manifest source assignments.
+- Calibration components must reject records from unauthorized splits.
+- Evaluation components must enforce the experimental protocol lock before final test evaluation.
+- No component may generate an independent replacement split.
+
+The manifest establishes source-level partition membership. Additional runtime checks are required to enforce split isolation in loaders, caches, calibration fitting, and evaluation.
+
+### 18.6 Verification Commands
+
+```bash
+python -m scripts.create_splits
+python -m scripts.validate_splits
+python -m pytest tests/test_splits.py -v
+```
+
+Any change to the fixed manifest requires explicit team review and corresponding updates to the experimental protocol and affected artifacts.
+
+Implementation status: Completed and locally validated.
+
+Team approval status: Pending.

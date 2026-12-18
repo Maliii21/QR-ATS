@@ -1,0 +1,99 @@
+{
+    "dataset": "CIFAR-10",
+    "split_seed": 2026,
+    "stratified": true,
+    "algorithm": "classwise_numpy_default_rng_permutation",
+    "numpy_version": "2.4.6",
+    "torchvision_version": "0.29.2+cpu",
+    "dataset_archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+    "manifest": {
+        "path": "manifests/split_ids.csv",
+        "sha256": "a055613b77ac9ae9df31c6e37ac229ce3083797c0a2cefc3a696b04b9bf268b6",
+        "size_bytes": 1710022,
+        "columns": [
+            "source_id",
+            "split",
+            "label"
+        ],
+        "total_records": 60000,
+        "unique_source_ids": 60000
+    },
+    "split_counts": {
+        "classifier_train": 40000,
+        "classifier_val": 5000,
+        "calibrator_fit": 4000,
+        "calibrator_dev": 1000,
+        "test": 10000
+    },
+    "class_counts": {
+        "classifier_train": {
+            "0": 4000,
+            "1": 4000,
+            "2": 4000,
+            "3": 4000,
+            "4": 4000,
+            "5": 4000,
+            "6": 4000,
+            "7": 4000,
+            "8": 4000,
+            "9": 4000
+        },
+        "classifier_val": {
+            "0": 500,
+            "1": 500,
+            "2": 500,
+            "3": 500,
+            "4": 500,
+            "5": 500,
+            "6": 500,
+            "7": 500,
+            "8": 500,
+            "9": 500
+        },
+        "calibrator_fit": {
+            "0": 400,
+            "1": 400,
+            "2": 400,
+            "3": 400,
+            "4": 400,
+            "5": 400,
+            "6": 400,
+            "7": 400,
+            "8": 400,
+            "9": 400
+        },
+        "calibrator_dev": {
+            "0": 100,
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "9": 100
+        },
+        "test": {
+            "0": 1000,
+            "1": 1000,
+            "2": 1000,
+            "3": 1000,
+            "4": 1000,
+            "5": 1000,
+            "6": 1000,
+            "7": 1000,
+            "8": 1000,
+            "9": 1000
+        }
+    },
+    "validation": {
+        "split_sizes": true,
+        "class_balance": true,
+        "source_id_uniqueness": true,
+        "training_split_disjointness": true,
+        "complete_source_coverage": true,
+        "label_alignment": true,
+        "official_test_isolation": true
+    }
+}
