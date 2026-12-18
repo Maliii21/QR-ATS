@@ -1,0 +1,72 @@
+
+{
+    "dataset_name": "CIFAR-10",
+    "dataset_variant": "python",
+    "prepared_on": "2026-12-18",
+    "source": {
+        "website": "https://www.cs.toronto.edu/~kriz/cifar.html",
+        "download_url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+        "download_method": "torchvision.datasets.CIFAR10",
+        "license_status": "pending_verification"
+    },
+    "archive": {
+    "filename": "cifar-10-python.tar.gz",
+    "size_bytes": 170498071,
+    "expected_md5": "c58f30108f718f92721af3b95e74349a",
+    "observed_md5": "c58f30108f718f92721af3b95e74349a",
+    "observed_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+    "md5_verified": true
+},
+    "specifications": {
+        "total_images": 60000,
+        "official_train_images": 50000,
+        "official_test_images": 10000,
+        "image_height": 32,
+        "image_width": 32,
+        "channels": 3,
+        "color_space": "RGB",
+        "raw_dtype": "uint8",
+        "num_classes": 10,
+        "class_map": "manifests/class_map.json"
+    },
+    "training_class_counts": {
+        "airplane": 5000,
+        "automobile": 5000,
+        "bird": 5000,
+        "cat": 5000,
+        "deer": 5000,
+        "dog": 5000,
+        "frog": 5000,
+        "horse": 5000,
+        "ship": 5000,
+        "truck": 5000
+    },
+    "planned_splits": {
+        "seed": 2026,
+        "stratified": true,
+        "classifier_train": 40000,
+        "classifier_val": 5000,
+        "calibrator_fit": 4000,
+        "calibrator_dev": 1000,
+        "test": 10000,
+        "manifest": "manifests/split_ids.csv",
+        "generated": false
+    },
+    "verification": {
+        "archive_md5": true,
+        "dataset_integrity": true,
+        "dataset_dimensions": true,
+        "image_dtype": true,
+        "class_map": true,
+        "training_class_distribution": true,
+        "raw_data_git_protection": true
+    },
+    "status": {
+        "download_completed": true,
+        "split_manifest_generated": false,
+        "cifar10c_prepared": false,
+        "model_training_started": false,
+        "model_evaluation_performed": false,
+        "protocol_locked": false
+    }
+}
