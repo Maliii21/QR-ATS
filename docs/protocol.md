@@ -430,3 +430,34 @@ The GPU environment, pilot scheduler configuration, checkpoint persistence, and 
 Protocol status: Unlocked.
 
 Team review and shared foundation approval remain pending.
+
+
+### Backbone Training Pipeline Implementation — 2026-12-18
+
+The backbone training and validation pipeline has
+been implemented according to the planned protocol.
+
+Implemented components include configuration validation,
+CUDA execution policy, cross-entropy loss, SGD,
+cosine annealing, sample-weighted epoch metrics,
+checkpoint management and training orchestration.
+
+The pilot uses seed 42 for two epochs while retaining
+the 60-epoch cosine schedule.
+
+Full experiments use seeds 42, 123 and 2026,
+with 60 epochs per seed and fresh initialization.
+
+The best checkpoint is selected using minimum
+classifier validation NLL.
+
+Epoch-boundary checkpoint resume is supported
+as an implementation feature for Google Colab.
+
+Local verification has passed. Actual GPU execution,
+complete resume behavior and training performance
+remain pending verification.
+
+No official test evaluation has been performed.
+
+The experimental protocol remains unlocked.
