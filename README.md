@@ -29,7 +29,7 @@ Three ResNet-18 models were trained for 60 epochs using seeds 42, 123, and 2026.
 - Backbone training: Completed.
 - Clean calibration logit extraction: Completed.
 - Training results and documentation: Completed.
-- Standalone extraction script: CLI verified; end-to-end verification pending.
+- Standalone extraction script: Functional test passed using seed 42 and 1,000 calibrator_dev images on CUDA.
 - Corrupted logit extraction: Pending S2 integration.
 
 ## Important Notes
