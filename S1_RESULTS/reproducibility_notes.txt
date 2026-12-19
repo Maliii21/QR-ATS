@@ -1,0 +1,16 @@
+All three ResNet-18 backbones completed 60 epochs.
+
+Checkpoint selection was based on minimum clean
+validation negative log-likelihood (NLL).
+
+Seed 2026 resumed from epoch 38 after a Colab
+runtime interruption. The cuDNN version changed
+from 92900 to 92400 during recovery.
+
+Clean logit extraction was subsequently performed
+on Kaggle using frozen checkpoints and Tesla T4.
+
+The classifier_train cache used training augmentation
+and is not intended for calibrator fitting.
+
+No official test-set model evaluation was performed.

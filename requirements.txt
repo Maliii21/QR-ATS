@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.16.0+cpu
+torchvision==0.29.2+cpu
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.17.1
+opencv-python==5.1.0.95
+Pillow==13.0.0
+matplotlib==3.11.2
+PyYAML==6.0.5
+tqdm==4.70.2
+pytest==9.2.0
+jupyter==1.1.1
+ipykernel==7.4.0

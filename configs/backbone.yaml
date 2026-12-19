@@ -1,0 +1,79 @@
+project:
+  name: QR-ATS
+
+dataset:
+  name: CIFAR-10
+  root: data
+  num_classes: 10
+  image_size: 32
+  channels: 3
+  class_map: manifests/class_map.json
+  split_manifest: manifests/split_ids.csv
+
+splits:
+  seed: 2026
+  stratified: true
+  classifier_train: 40000
+  classifier_val: 5000
+  calibrator_fit: 4000
+  calibrator_dev: 1000
+  test: 10000
+
+model:
+  architecture: resnet18
+  pretrained: false
+  num_classes: 10
+  first_conv:
+    kernel_size: 3
+    stride: 1
+    padding: 1
+  initial_maxpool: false
+
+preprocessing:
+  normalization: train_only
+  random_crop:
+    enabled: true
+    size: 32
+    padding: 4
+  horizontal_flip:
+    enabled: true
+    probability: 0.5
+  augmentation_scope: classifier_train
+
+training:
+  seeds: [42, 123, 2026]
+  epochs: 60
+  batch_size: 128
+  loss: cross_entropy
+  optimizer:
+    name: SGD
+    learning_rate: 0.1
+    momentum: 0.9
+    weight_decay: 0.0005
+  scheduler:
+    name: cosine_annealing
+    t_max: 60
+    eta_min: 0.0
+
+checkpoint:
+  selection_metric: val_nll
+  selection_mode: min
+  directory: checkpoints
+  freeze_after_training: true
+
+pilot:
+  seed: 42
+  epochs: 2
+
+evaluation:
+  batch_size: 128
+  protocol_lock_required_for_test: true
+
+runtime:
+  device: auto
+  num_workers: 0
+  deterministic: true
+
+outputs:
+  training_logs: results/backbone_logs.csv
+  logits_directory: cache/logits

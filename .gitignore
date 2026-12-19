@@ -221,3 +221,57 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# QR-ATS Project Specific Ignores
+# ==========================================
+
+# Local Python / Conda environments
+.venv/
+.conda/
+venv/
+env/
+
+# Raw datasets
+/data/*
+!/data/README.md
+
+# Model checkpoints
+/checkpoints/*
+!/checkpoints/README.md
+*.pt
+*.pth
+*.ckpt
+
+# Generated logits and quality feature caches
+/cache/*
+!/cache/README.md
+
+# Large generated artifacts
+*.npy
+*.npz
+*.pkl
+*.tar
+*.tar.gz
+*.zip
+
+# IDE settings
+.vscode/
+.idea/
+
+# Experiment tracking
+wandb/
+runs/
+lightning_logs/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Jupyter temporary files
+.ipynb_checkpoints/
