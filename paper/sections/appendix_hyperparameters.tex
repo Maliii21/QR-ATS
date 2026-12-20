@@ -1,0 +1,26 @@
+\section{Hyperparameters}
+\label{app:hyper}
+\begin{table}[h]
+\centering
+\caption{Hyperparameters and search grids. Every adaptive method has four trials; selection uses only weighted NLL on the development rows of the current fold, with ties broken by grid order.}
+\label{tab:hyper}
+\small
+\begin{tabular}{lll}
+\toprule
+Setting & Residual methods (\qrats{}, B4, A2) & Direct methods (B3, B5, A1) \\
+\midrule
+Architecture & base $13{\to}32{\to}1$ + residual & B3 $13{\to}54{\to}1$, A1 $6{\to}102{\to}1$, B5 $1{\to}16{\to}1$ \\
+& (\qrats{}/A2 $19{\to}16{\to}1$, B4 $13{\to}22{\to}1$) & \\
+Optimizer & Adam, batch 512 & Adam, batch 512 \\
+Stage 1 (shared base) & lr $10^{-3}$, $\le$40 epochs, patience 5 & -- \\
+Grid & lr $\{3{\times}10^{-4}, 10^{-3}\}$ $\times$ $\lambda$ $\{0, 10^{-3}\}$ & lr $\{3{\times}10^{-4}, 10^{-3}\}$ $\times$ wd $\{0, 10^{-3}\}$ \\
+Max epochs / patience & 50 / 5 & 90 / 5 \\
+Temperature range & $(0.1, 10)$, start at $T=1$ & $(0.1, 10)$, start at $T=1$ \\
+Feature scaling & fit-row mean/std, clip $[-5,5]$ & fit-row mean/std, clip $[-5,5]$ \\
+\midrule
+B1, B2 & \multicolumn{2}{l}{one bounded scalar temperature, L-BFGS (lr 0.5, $\le$500 iterations, strong Wolfe line search)} \\
+Sample weights & \multicolumn{2}{l}{clean 20\%; each seen family 80\%/3; equal across types and severities (B1: clean rows only, uniform)} \\
+Seeds & \multicolumn{2}{l}{classifiers 42, 123, 2026; per-run seed $= 10^5 s + 10^4 f + 100 m + t$; A2 permutation seed 7351} \\
+\bottomrule
+\end{tabular}
+\end{table}

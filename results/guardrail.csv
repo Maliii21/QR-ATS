@@ -1,0 +1,4 @@
+model_seed,clean_nll_increase_vs_B4,violates_0.02
+42,-0.020525545000000006,False
+123,-0.014887170000000005,False
+2026,-0.017432412499999994,False

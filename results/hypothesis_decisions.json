@@ -1,0 +1,32 @@
+{
+  "H1 (QR-ATS vs B4, macro held-out NLL)": {
+    "delta": 0.012723654027871466,
+    "ci": [
+      0.011566599946700638,
+      0.013793853198954821
+    ],
+    "verdict": "supported"
+  },
+  "H3 (QR-ATS vs A2 shuffled q)": {
+    "delta": 0.013439176357778021,
+    "ci": [
+      0.012270687481160048,
+      0.01452063468068777
+    ],
+    "verdict": "supported"
+  },
+  "H2 (heterogeneity vs B4)": {
+    "families_with_positive_gain": 4,
+    "of": 4,
+    "families_ci_excludes_zero_positive": 4,
+    "families_ci_excludes_zero_negative": 0,
+    "verdict": "consistent gains"
+  },
+  "clean_guardrail": {
+    "mean_increase_vs_B4": -0.0176150425,
+    "limit": 0.02,
+    "passed": true,
+    "seeds_violating": 0
+  },
+  "note": "NLL gains alone do not prove better calibration; read ECE/Brier tables too. No causal claims."
+}

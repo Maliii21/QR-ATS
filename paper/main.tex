@@ -1,0 +1,70 @@
+% QR-ATS paper. Structure follows the course template (report_template/main.tex).
+% The files in sections/ can be pasted unchanged into the official course or venue template.
+\documentclass[10pt]{article}
+
+% ---- Version switch: \anonymousfalse = named course version, \anonymoustrue = venue version
+\newif\ifanonymous
+\anonymousfalse
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}   % values the team must fill in; none may remain at submission
+\newcommand{\qrats}{QR-ATS}
+
+\title{Image Quality Adds a Small but Genuine Signal to Adaptive\\Temperature Scaling under Unseen Corruptions}
+
+\ifanonymous
+  \author{Anonymous Authors}
+\else
+  \author{%
+  Maryam Ali Elhabal \quad Menna Allah Osama Khalil \quad Catherine Adel Zaki \quad Habiba Hamada Zakaria\\[2pt]
+  Essam Abdellatef\\[4pt]
+  Alamein International University\\
+  \texttt{eabdellatef@aiu.edu.eg}}
+\fi
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/conclusion}
+
+\input{sections/limitations}
+\ifanonymous\else
+\input{sections/author_contributions}
+\input{sections/acknowledgements}
+\fi
+\input{sections/llm_use}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix_checklist}
+\input{sections/appendix_hyperparameters}
+\input{sections/appendix_proofs}
+\input{sections/appendix_results}
+
+\end{document}

@@ -1,0 +1,1209 @@
+{
+  "lock_created_utc": "2026-12-20T16:38:11.228060+00:00",
+  "lock_git_commit": "8b1aeac8d58adf7667178702e26f7739b1effd0c",
+  "forced_rerun": false,
+  "checks": [
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "B0",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "B1",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.586739182472229,
+      "max_T": 1.586739182472229
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "B2",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.114132881164551,
+      "max_T": 2.114132881164551
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "B3",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.2031409740447998,
+      "max_T": 4.357065200805664
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "B4",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9211582541465759,
+      "max_T": 4.300532341003418
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "B5",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.7205603122711182,
+      "max_T": 2.355588436126709
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "A1",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.292531967163086,
+      "max_T": 5.878157615661621
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "A2",
+      "rows": 160000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.169860601425171,
+      "max_T": 4.614471912384033
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "A3",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.2118682861328125,
+      "max_T": 4.604864597320557
+    },
+    {
+      "seed": 42,
+      "fold": "noise",
+      "method": "QRATS",
+      "rows": 160000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.689974844455719,
+      "max_T": 6.330221176147461
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.586739182472229,
+      "max_T": 1.586739182472229
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.33894419670105,
+      "max_T": 2.33894419670105
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1888185739517212,
+      "max_T": 4.28466272354126
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8093657493591309,
+      "max_T": 4.3717169761657715
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.7303276062011719,
+      "max_T": 2.8918635845184326
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.4318137168884277,
+      "max_T": 7.310279846191406
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8149381875991821,
+      "max_T": 4.581996440887451
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.2756023406982422,
+      "max_T": 4.480444431304932
+    },
+    {
+      "seed": 42,
+      "fold": "blur",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7177602648735046,
+      "max_T": 5.996279239654541
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.586739182472229,
+      "max_T": 1.586739182472229
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.4563021659851074,
+      "max_T": 2.4563021659851074
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9448426365852356,
+      "max_T": 4.665999412536621
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9226983785629272,
+      "max_T": 5.19337272644043
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.8529078960418701,
+      "max_T": 2.9100654125213623
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.3480252027511597,
+      "max_T": 8.742356300354004
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8284634351730347,
+      "max_T": 5.291415691375732
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.2179728746414185,
+      "max_T": 5.221993446350098
+    },
+    {
+      "seed": 42,
+      "fold": "weather",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.6713516712188721,
+      "max_T": 7.029761791229248
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.586739182472229,
+      "max_T": 1.586739182472229
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.4145090579986572,
+      "max_T": 2.4145090579986572
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1016035079956055,
+      "max_T": 5.230133056640625
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8538498282432556,
+      "max_T": 5.993860721588135
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.3784886598587036,
+      "max_T": 2.896631956100464
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.2151811122894287,
+      "max_T": 7.990612983703613
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9029241800308228,
+      "max_T": 6.304903030395508
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9029241800308228,
+      "max_T": 6.304903030395508
+    },
+    {
+      "seed": 42,
+      "fold": "digital",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.6747756600379944,
+      "max_T": 6.38459587097168
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "B0",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "B1",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.5563271045684814,
+      "max_T": 1.5563271045684814
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "B2",
+      "rows": 160000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.110090970993042,
+      "max_T": 2.110090970993042
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "B3",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9284824728965759,
+      "max_T": 5.016891002655029
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "B4",
+      "rows": 160000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9670203924179077,
+      "max_T": 4.946748733520508
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "B5",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.7652705907821655,
+      "max_T": 2.353339433670044
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "A1",
+      "rows": 160000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9577807784080505,
+      "max_T": 5.761412620544434
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "A2",
+      "rows": 160000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9058707356452942,
+      "max_T": 4.987279415130615
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "A3",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1520568132400513,
+      "max_T": 5.180519104003906
+    },
+    {
+      "seed": 123,
+      "fold": "noise",
+      "method": "QRATS",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7639342546463013,
+      "max_T": 6.117740631103516
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.5563271045684814,
+      "max_T": 1.5563271045684814
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.3164002895355225,
+      "max_T": 2.3164002895355225
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9061833620071411,
+      "max_T": 6.456467628479004
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9300774335861206,
+      "max_T": 6.2344794273376465
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.8166331052780151,
+      "max_T": 2.9324352741241455
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.4379338026046753,
+      "max_T": 6.889150619506836
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9385796189308167,
+      "max_T": 6.2003021240234375
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9903753995895386,
+      "max_T": 6.339364051818848
+    },
+    {
+      "seed": 123,
+      "fold": "blur",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7562869191169739,
+      "max_T": 7.5309553146362305
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.5563271045684814,
+      "max_T": 1.5563271045684814
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.4189374446868896,
+      "max_T": 2.4189374446868896
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.017014503479004,
+      "max_T": 6.6390252113342285
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1097609996795654,
+      "max_T": 6.616995334625244
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.6904528141021729,
+      "max_T": 2.9661173820495605
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.396422266960144,
+      "max_T": 7.858293533325195
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1735575199127197,
+      "max_T": 6.6299943923950195
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.2162466049194336,
+      "max_T": 6.756617546081543
+    },
+    {
+      "seed": 123,
+      "fold": "weather",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8412393927574158,
+      "max_T": 6.967900276184082
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.5563271045684814,
+      "max_T": 1.5563271045684814
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.377938747406006,
+      "max_T": 2.377938747406006
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.08350670337677,
+      "max_T": 6.118946552276611
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8880956172943115,
+      "max_T": 6.118093013763428
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.904961109161377,
+      "max_T": 2.7893362045288086
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.199187994003296,
+      "max_T": 7.282195568084717
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1796209812164307,
+      "max_T": 6.463250160217285
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1796209812164307,
+      "max_T": 6.463250160217285
+    },
+    {
+      "seed": 123,
+      "fold": "digital",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.6811002492904663,
+      "max_T": 5.793553352355957
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "B0",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "B1",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.528951644897461,
+      "max_T": 1.528951644897461
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "B2",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.0582120418548584,
+      "max_T": 2.0582120418548584
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "B3",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.186614990234375,
+      "max_T": 4.153818607330322
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "B4",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1560733318328857,
+      "max_T": 4.575163841247559
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "B5",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.6692616939544678,
+      "max_T": 2.2361960411071777
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "A1",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7875061631202698,
+      "max_T": 6.325849533081055
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "A2",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1560733318328857,
+      "max_T": 4.575163841247559
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "A3",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.1560733318328857,
+      "max_T": 4.575163841247559
+    },
+    {
+      "seed": 2026,
+      "fold": "noise",
+      "method": "QRATS",
+      "rows": 160000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8467197418212891,
+      "max_T": 5.296760559082031
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.528951644897461,
+      "max_T": 1.528951644897461
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.270756244659424,
+      "max_T": 2.270756244659424
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.6640753746032715,
+      "max_T": 4.915380001068115
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.6692976951599121,
+      "max_T": 4.5416107177734375
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.5234564542770386,
+      "max_T": 2.5022659301757812
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.2694545984268188,
+      "max_T": 6.552614688873291
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7365117073059082,
+      "max_T": 5.285961151123047
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7365117073059082,
+      "max_T": 5.285961151123047
+    },
+    {
+      "seed": 2026,
+      "fold": "blur",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7381285429000854,
+      "max_T": 5.744558811187744
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.528951644897461,
+      "max_T": 1.528951644897461
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.3792929649353027,
+      "max_T": 2.3792929649353027
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8730233311653137,
+      "max_T": 5.044999599456787
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7858561873435974,
+      "max_T": 4.533266067504883
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.9316209554672241,
+      "max_T": 2.703415870666504
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.3282394409179688,
+      "max_T": 8.24223804473877
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8421564698219299,
+      "max_T": 5.378775596618652
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.8421564698219299,
+      "max_T": 5.378775596618652
+    },
+    {
+      "seed": 2026,
+      "fold": "weather",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7487406730651855,
+      "max_T": 6.24184513092041
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "B0",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0,
+      "max_T": 1.0
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "B1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.528951644897461,
+      "max_T": 1.528951644897461
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "B2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 2.347876787185669,
+      "max_T": 2.347876787185669
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "B3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.9088618755340576,
+      "max_T": 5.549431800842285
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "B4",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.005194902420044,
+      "max_T": 5.124112606048584
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "B5",
+      "rows": 210000,
+      "max_prob_sum_error": 5.551115123125783e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.7610055208206177,
+      "max_T": 2.527421236038208
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "A1",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0734072923660278,
+      "max_T": 7.527933120727539
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "A2",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0900286436080933,
+      "max_T": 5.54060697555542
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "A3",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 1.0900286436080933,
+      "max_T": 5.54060697555542
+    },
+    {
+      "seed": 2026,
+      "fold": "digital",
+      "method": "QRATS",
+      "rows": 210000,
+      "max_prob_sum_error": 6.661338147750939e-16,
+      "argmax_unchanged": true,
+      "min_T": 0.7316973209381104,
+      "max_T": 5.902647495269775
+    }
+  ],
+  "test_ids_in_calibration_caches": 0,
+  "n_rows": 2370
+}

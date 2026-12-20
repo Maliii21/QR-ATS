@@ -13,4 +13,5 @@ PyYAML==6.0.5
 tqdm==4.70.2
 pytest==9.2.0
 jupyter==1.1.1
-ipykernel==7.4.0
+ipykernel==7.4.0imagecorruptions==1.1.2
+tabulate==0.10.0

@@ -1,0 +1,100 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem formulation}
+Let $f$ be a frozen classifier over $K=10$ classes, $x$ an RGB image with pixels in $[0,1]$, $y \in \{1,\dots,K\}$ its label, and $z = f(x) \in \mathbb{R}^K$ the raw logits. A temperature-scaling calibrator outputs a scalar $T(x) > 0$ and the probabilities
+\begin{equation}
+  p_{\mathrm{cal}}(k \mid x) = \frac{\exp\!\big(z_k / T(x)\big)}{\sum_{j=1}^{K} \exp\!\big(z_j / T(x)\big)}.
+  \label{eq:pcal}
+\end{equation}
+Given a labelled calibration set $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$ with sample weights $w_i \ge 0$, $\sum_i w_i = 1$, the calibrator is fitted by weighted negative log-likelihood (NLL),
+\begin{equation}
+  \mathcal{L}_{\mathrm{NLL}} = -\sum_{i=1}^{N} w_i \log p_{\mathrm{cal}}(y_i \mid x_i).
+  \label{eq:nll}
+\end{equation}
+Labels are used only as fitting and evaluation targets. Corruption type, family, severity and clean reference images are never inputs.
+
+\subsection{Inputs: logit summary and image quality}
+\paragraph{Logit summary $\ell \in \mathbb{R}^{13}$.} The 10 logits sorted in decreasing order and centred by their mean, the gap between the two largest logits, the maximum softmax probability, and the predictive entropy $-\sum_k p_k \log p_k$ with $p = \mathrm{softmax}(z)$. Sorting makes $\ell$ independent of class identity, as in PTS \citep{tomani2022parameterized}.
+
+\paragraph{Quality descriptors $q \in \mathbb{R}^{6}$.} Computed from the raw image, before classifier normalisation, on the grey-level image $g = 0.299R + 0.587G + 0.114B$:
+(1)~\emph{brightness}, the mean of $g$;
+(2)~\emph{contrast}, the standard deviation of $g$;
+(3)~\emph{sharpness}, $\log(\mathrm{Var}[\nabla^2 g] + 10^{-6})$ with the 4-neighbour $3{\times}3$ Laplacian;
+(4)~\emph{noise}, the median of $|g - \mathrm{med}_{3\times3}(g)|$;
+(5)~\emph{clipping}, the fraction of pixels with $g \le 0.02$ or $g \ge 0.98$;
+(6)~\emph{blockiness}, the mean absolute neighbour difference across 8-pixel grid boundaries minus that at all other positions, over both axes.
+Each targets a classic degradation (illumination change, contrast loss, blur, noise, saturation, compression). They are cheap, need no reference image and no training, and are \emph{descriptors of degradation, not of correctness}.
+
+Both $\ell$ and $q$ are standardised per feature with the mean and population standard deviation of the fitting rows of the current fold (scale set to 1 when the standard deviation is below $10^{-6}$) and clipped to $[-5, 5]$. We write $\tilde\ell$ and $\tilde q$ for the standardised vectors.
+
+\subsection{\qrats{}: a quality residual on a logit temperature}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, box/.style={draw, rounded corners=2pt, minimum height=6mm, inner sep=3pt, align=center},
+  >={Stealth[length=2mm]}]
+\node[box, fill=gray!10] (x) {image $x$};
+\node[box, fill=gray!10, right=8mm of x, yshift=6mm] (f) {frozen $f$};
+\node[box, right=6mm of f] (l) {$\tilde\ell \in \mathbb{R}^{13}$};
+\node[box, right=8mm of x, yshift=-6mm] (qf) {quality};
+\node[box, right=6mm of qf] (q) {$\tilde q \in \mathbb{R}^{6}$};
+\node[box, fill=blue!8, right=8mm of l] (a) {base $a$\\ $13{\to}32{\to}1$};
+\node[box, fill=orange!12, right=8mm of q] (b) {residual $b$\\ $19{\to}16{\to}1$};
+\node[box, right=8mm of a, yshift=-6mm] (t) {$T = 0.1 + 9.9\,\sigma(a + \delta)$};
+\node[box, right=5mm of t] (p) {$\mathrm{softmax}(z/T)$};
+\draw[->] (x) |- (f); \draw[->] (x) |- (qf);
+\draw[->] (f) -- (l); \draw[->] (qf) -- (q);
+\draw[->] (l) -- (a); \draw[->] (q) -- (b); \draw[->] (l) -- (b);
+\draw[->] (a) -| (t); \draw[->] (b) -| node[pos=0.25, below, font=\scriptsize]{$\delta = 2\tanh(b)$} (t);
+\draw[->] (t) -- (p);
+\draw[->] (f.north) -- ++(0,3mm) -| node[pos=0.25, above, font=\scriptsize]{logits $z$} (p.north);
+\end{tikzpicture}
+\caption{\qrats{}. A base network $a$ predicts a temperature from the logit summary; a residual network $b$ adds a bounded correction $\delta \in (-2, 2)$ from logits and image quality. The base is trained first and frozen. Since $T>0$, the predicted class is unchanged.}
+\label{fig:method}
+\end{figure}
+
+\qrats{} (Figure~\ref{fig:method}) combines a base score $a(\tilde\ell)$ and a residual $b(\tilde\ell, \tilde q)$, both one-hidden-layer ReLU networks with widths 32 and 16:
+\begin{equation}
+  \delta(x) = 2 \tanh\!\big(b(\tilde\ell, \tilde q)\big), \qquad
+  T(x) = T_{\min} + (T_{\max} - T_{\min})\, \sigma\!\big(a(\tilde\ell) + \delta(x)\big),
+  \label{eq:temp}
+\end{equation}
+with $T_{\min} = 0.1$, $T_{\max} = 10$ and $\sigma$ the logistic function. We motivate each choice in turn.
+\emph{Residual structure.} Starting from a strong logits-only temperature and adding a separate quality term makes the contribution of $q$ measurable: removing $q$ from $b$ gives a capacity-matched logits-only model, shuffling $q$ gives a placebo, and removing $b$ gives the base alone (Section~\ref{sec:baselines}).
+\emph{Bounded correction.} The $\tanh$ bound limits how far quality can move the temperature score, so a misleading descriptor cannot produce extreme temperatures. It does not assume that degradation always lowers confidence: $\delta$ may sharpen or soften.
+\emph{Bounded temperature.} The sigmoid keeps $T \in (0.1, 10)$, which avoids division by near-zero values and keeps optimisation stable.
+\emph{Initialisation.} The final layer of $a$ starts with zero weights and bias $\log(0.9/9)$, so $T=1$; the final layer of $b$ starts at zero, so $\delta = 0$. Training therefore starts from the uncalibrated model, and stage~2 starts exactly from the stage-1 solution. Other layers use the default PyTorch initialisation \citep{paszke2019pytorch}.
+
+\paragraph{Two-stage training.} Stage~1 fits $a$ alone by minimising Eq.~\eqref{eq:nll}. Stage~2 freezes $a$ and fits $b$ by minimising
+\begin{equation}
+  \mathcal{L} = \mathcal{L}_{\mathrm{NLL}} + \lambda \sum_{i=1}^N w_i\, \delta(x_i)^2,
+  \label{eq:stage2}
+\end{equation}
+where the penalty optionally discourages large corrections. Both stages use early stopping on the weighted NLL of a separate development set (Algorithm~\ref{alg:qrats}). Freezing the base ensures that any change in stage~2 is attributable to the residual input.
+
+\begin{algorithm}[t]
+\caption{\qrats{} fitting for one classifier and one held-out family}
+\label{alg:qrats}
+\begin{algorithmic}[1]
+\Require fit rows $\mathcal{D}_{\mathrm{fit}}$, development rows $\mathcal{D}_{\mathrm{dev}}$ (clean + seen families only), weights $w$, grid $\mathcal{G}$
+\State Fit standardisers for $\ell$ and $q$ on $\mathcal{D}_{\mathrm{fit}}$ only
+\State \textbf{Stage 1:} train $a$ on Eq.~\eqref{eq:nll} with Adam; keep the epoch with lowest weighted NLL on $\mathcal{D}_{\mathrm{dev}}$ (epoch 0 included); freeze $a$
+\For{each $(\eta, \lambda) \in \mathcal{G}$ in fixed order}
+  \State initialise $b$ with zero final layer ($\delta = 0$)
+  \State \textbf{Stage 2:} train $b$ on Eq.~\eqref{eq:stage2} with learning rate $\eta$; keep the epoch with lowest weighted dev NLL (epoch 0 included)
+\EndFor
+\State \Return the trial with the lowest weighted dev NLL (ties: earliest in $\mathcal{G}$)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Properties}
+\begin{proposition}[Label preservation and a development-set guarantee]
+\label{prop:main}
+(i) For every input, $\arg\max_k p_{\mathrm{cal}}(k \mid x) = \arg\max_k z_k$. (ii) The \qrats{} model returned by Algorithm~\ref{alg:qrats} never has higher weighted development NLL than its own stage-1 base (ablation A3).
+\end{proposition}
+\begin{proof}[Proof sketch]
+(i) $T(x) > 0.1 > 0$, so $z \mapsto z/T(x)$ is strictly increasing in every coordinate and softmax is monotone. (ii) Every stage-2 trial starts with $\delta \equiv 0$, which reproduces the base exactly, and epoch 0 is a candidate for early stopping. Details in Appendix~\ref{app:proofs}.
+\end{proof}
+Property (ii) holds on development data only; whether the gain transfers to unseen families is the empirical question of Section~\ref{sec:results}.
+
+\paragraph{Cost.} \qrats{} has 818 parameters (481 in $a$, 337 in $b$). The quality descriptors need two $3{\times}3$ filters and simple statistics per image.

@@ -1,0 +1,65 @@
+# Calibration methods, budgets and selection rules (methodology sections 3-4).
+model_seeds: [42, 123, 2026]
+
+features:
+  logit_summary_dim: 13
+  quality_dim: 6
+  standardize_on: calibrator_fit   # per fold, fit rows only
+  std_floor: 1.0e-6
+  clip: 5.0
+
+temperature:
+  t_min: 0.1
+  t_range: 9.9                     # T = 0.1 + 9.9 sigmoid(score)
+  residual_bound: 2.0              # delta = 2 tanh(b)
+
+architecture:
+  base_hidden: 32                  # a(l): 13 -> 32 -> 1     (481 params)
+  residual_hidden: 16              # b(l,q): 19 -> 16 -> 1   (QR-ATS total 818)
+  b4_residual_hidden: 22           # b(l): 13 -> 22 -> 1     (B4 total 812)
+  b3_hidden: 54                    # 13 -> 54 -> 1           (811)
+  a1_hidden: 102                   # 6 -> 102 -> 1           (817)
+  b5_hidden: 16                    # margin proxy 1 -> 16 -> 1 (49)
+
+weights:
+  clean: 0.2                       # seen families share 0.8 equally
+
+stage1:                            # base branch a(l)
+  optimizer: adam
+  lr: 1.0e-3
+  batch_size: 512
+  max_epochs: 40
+  patience: 5
+
+stage2:                            # residual branch, base frozen
+  batch_size: 512
+  max_epochs: 50
+  patience: 5
+  grid:                            # fixed trial order = tie-break order
+    - {lr: 3.0e-4, lam: 0.0}
+    - {lr: 3.0e-4, lam: 1.0e-3}
+    - {lr: 1.0e-3, lam: 0.0}
+    - {lr: 1.0e-3, lam: 1.0e-3}
+
+direct:                            # B3, A1, B5-proxy
+  batch_size: 512
+  max_epochs: 90
+  patience: 5
+  grid:
+    - {lr: 3.0e-4, weight_decay: 0.0}
+    - {lr: 3.0e-4, weight_decay: 1.0e-3}
+    - {lr: 1.0e-3, weight_decay: 0.0}
+    - {lr: 1.0e-3, weight_decay: 1.0e-3}
+
+scalar_ts:
+  optimizer: lbfgs
+  lr: 0.5
+  max_iter: 500
+
+shuffle:
+  seed: 7351                       # registered seed for A2 quality permutations
+  scheme: whole_vectors_within_partition
+
+selection:
+  metric: weighted_dev_nll
+  ties: first_in_grid_order
