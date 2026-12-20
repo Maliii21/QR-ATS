@@ -177,9 +177,9 @@ Results are averaged over severities, then corruption types, then the four famil
 
 ### 1. Quality features help, a little but reliably (H1 ✔)
 
-On corruption families the calibrator had never seen, QR-ATS achieved the best NLL, ECE, Brier score and worst-family NLL of all ten methods.
+On corruption families the calibrator had never seen, QR-ATS achieved the best NLL, per-condition ECE, Brier score and worst-family NLL of all ten methods.
 
-| Method | Macro NLL ↓ | Macro ECE ↓ | Macro Brier ↓ | Clean NLL ↓ | Clean ECE ↓ | Worst-family NLL ↓ |
+| Method | Macro NLL ↓ | Macro ECE* ↓ | Macro Brier ↓ | Clean NLL ↓ | Clean ECE ↓ | Worst-family NLL ↓ |
 |---|---|---|---|---|---|---|
 | B0 raw | 1.4954 ± 0.0490 | 0.2031 ± 0.0044 | 0.4844 ± 0.0101 | 0.2348 ± 0.0045 | 0.0344 ± 0.0009 | 2.6557 ± 0.0895 |
 | B1 clean TS | 1.0911 ± 0.0235 | 0.1391 ± 0.0017 | 0.4410 ± 0.0072 | **0.1980 ± 0.0032** | **0.0097 ± 0.0008** | 1.8760 ± 0.0377 |
@@ -192,34 +192,44 @@ On corruption families the calibrator had never seen, QR-ATS achieved the best N
 | A3 no residual | 0.9515 ± 0.0244 | 0.0808 ± 0.0079 | 0.4075 ± 0.0079 | 0.2221 ± 0.0048 | 0.0432 ± 0.0042 | 1.5424 ± 0.0667 |
 | **QR-ATS** | **0.9386 ± 0.0266** | **0.0659 ± 0.0067** | **0.4046 ± 0.0084** | 0.2043 ± 0.0031 | 0.0189 ± 0.0017 | **1.5088 ± 0.0774** |
 
-*Accuracy is 70.39% on held-out corruptions for every method, as it must be: calibration never changes the predicted class.*
+*Accuracy is 70.39% on held-out corruptions for every method, as it must be: calibration never changes the predicted class. \*ECE is computed within each corruption condition and then averaged.*
 
-Compared with its logits-only twin **B4**, QR-ATS lowers held-out NLL by **0.0127** (95% CI 0.0116 to 0.0138). That is about **1.3%**: small, but the confidence interval is well above zero, and the gain is positive for every one of the three classifiers (0.0097, 0.0135 and 0.0150). The improvement in **ECE is larger, about 18%** (0.081 to 0.066).
+Compared with its logits-only twin **B4**, QR-ATS lowers held-out NLL by **0.0127** (95% CI 0.0116 to 0.0138). That is about **1.3%**: small, but the confidence interval is well above zero, and the gain is positive for every one of the three classifiers (0.0097, 0.0135 and 0.0150).
+
+**ECE needs a careful reading.** Averaged per condition, ECE drops by about 18% (0.081 to 0.066). But when **all** held-out images are pooled together, B4 is better calibrated (ECE **0.019** vs **0.044**). Pooled, both methods are over-confident in most confidence bins, and QR-ATS more so. The only two methods whose pooled ECE gets worse are the two that use real quality features (QR-ATS 0.044, A1 0.052); all logits-only methods and the shuffled control stay near 0.019. So the ECE benefit holds when you face one kind of degradation at a time, not for the whole mixture. We do not yet know why the two ways of measuring disagree.
 
 ![Reliability diagrams](figures/reliability.png)
 
-*Reliability diagrams on held-out corruptions. A perfectly calibrated model follows the diagonal.*
+*Reliability diagrams on all held-out images, pooled over folds and seeds. A perfectly calibrated model follows the diagonal. The isolated QR-ATS bar near confidence 0.1 holds only 2 of about 2.2 million images.*
 
 ### 2. The gain really comes from image quality (H3 ✔)
 
-When the quality vectors were shuffled between images (A2), the advantage vanished completely: A2 performs the same as B4 and as the base-only model A3. The bootstrap confirms QR-ATS beats A2 by **0.0134** NLL (95% CI 0.0123 to 0.0145).
+When the quality vectors were shuffled between images (A2), the advantage vanished completely: A2 performs the same as B4 and as the base-only model A3. The bootstrap confirms QR-ATS beats A2 by **0.0134** NLL (95% CI 0.0123 to 0.0145), and the gain over A2 is positive for all three classifiers.
 
 So the improvement does not come from the extra parameters or the extra training stage. It comes from **genuine information about the image**.
 
 ### 3. Clean images did not pay the price
 
-A quality-aware calibrator could, in principle, hurt clean images. We set a guardrail in advance: clean NLL may not rise by more than 0.02 compared with B4. Instead, clean NLL **improved** (0.2219 to 0.2043), and clean ECE more than halved (0.043 to 0.019). Only B1, which is fitted on clean images alone, is better on clean data, and it is much worse on corrupted data.
+A quality-aware calibrator could, in principle, hurt clean images. We set a guardrail in advance: clean NLL may not rise by more than 0.02 compared with B4. Instead, clean NLL **improved** (0.2219 to 0.2043; 95% CI of the gain 0.0160 to 0.0191), and clean ECE more than halved (0.043 to 0.019). Only B1, which is fitted on clean images alone, is better on clean data, and it is much worse on corrupted data.
 
 ### 4. But the help is uneven (H2 ✔)
 
-| Held-out family | B4 | QR-ATS | Gain |
-|---|---|---|---|
-| Noise | 1.5410 | 1.5088 | **+0.032** |
-| Weather | 0.5649 | 0.5504 | **+0.015** |
-| Blur | 0.9690 | 0.9669 | +0.002 |
-| Digital | 0.7304 | 0.7283 | +0.002 |
+| Held-out family | B4 | QR-ATS | Gain | 95% CI |
+|---|---|---|---|---|
+| Noise | 1.5410 | 1.5088 | **+0.032** | 0.031 to 0.034 |
+| Weather | 0.5649 | 0.5504 | **+0.015** | 0.013 to 0.016 |
+| Blur | 0.9690 | 0.9669 | +0.002 | 0.000 to 0.004 |
+| Digital | 0.7304 | 0.7283 | +0.002 | 0.000 to 0.004 |
 
-The gain is positive in all four families, but most of it comes from **noise and weather**. For blur and digital corruptions, it is close to zero.
+The gain is positive in all four families, but most of it comes from **noise and weather**. For blur and digital it is close to zero, and on blur QR-ATS cannot be told apart from the shuffled control A2 or the base A3 (their CIs include zero).
+
+| Severity | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| B4 | 0.480 | 0.666 | 0.895 | 1.154 | 1.562 |
+| QR-ATS | **0.465** | **0.656** | **0.889** | **1.139** | **1.545** |
+| Gain | +0.015 | +0.010 | +0.006 | +0.015 | +0.017 |
+
+Averaged over families, QR-ATS is better at every severity.
 
 ![Family-level NLL](figures/family_bars.png)
 
@@ -231,10 +241,12 @@ Looking at every corruption type and severity reveals the full picture:
 
 *Blue cells: QR-ATS is better than B4. Red cells: QR-ATS is worse.*
 
-- At **mild severities (1–3)**, QR-ATS gives small but consistent gains across most corruption types.
+- At **mild severities (1–3)**, QR-ATS beats B4 on 11–12 of the 15 corruption types (median gain 0.016). Brightness, contrast, defocus blur, elastic transform and fog improve at every severity.
 - At **high severities**, the story splits. On **impulse noise** at severity 5, QR-ATS gains a large **+0.311**. On **pixelate** at severity 5, it loses **−0.245**, and it also loses slightly on strong glass, motion and zoom blur.
 
-A possible explanation, which we have not yet tested: pixelation creates sharp edges between blocks, so the sharpness feature may make a heavily pixelated image look "clean", leading the calibrator to choose a temperature that is too low. Impulse noise, on the other hand, is very easy for the median-based noise feature to detect.
+**Why impulse noise works:** the noise feature detects salt-and-pepper noise directly (it doubles from 0.0086 on clean images to 0.0168 at severity 5). QR-ATS raises the temperature from 2.44 (B4) to 3.57, and ECE falls from 0.318 to 0.184.
+
+**Why pixelate fails:** QR-ATS *lowers* the temperature where it should raise it (2.01 vs 2.56 for B4), so ECE rises from 0.184 to 0.268, while accuracy is only 43%. The quality features explain this: on the calibration images, pixelation keeps sharpness at the clean level (−3.46 vs −3.55; defocus blur drops it to −5.70) and pushes the noise feature *below* that of clean images (0.0012 vs 0.0086). To the features, a heavily pixelated image looks sharp and noise-free. QR-ATS also lowers the temperature on strong blur (2.14–2.35 vs 2.45–2.53). This is supporting evidence, not a causal test.
 
 ![NLL by severity](figures/severity_curves.png)
 
@@ -258,7 +270,7 @@ A possible explanation, which we have not yet tested: pixelation creates sharp e
 ## What it all means
 
 - **Image quality carries real information about how much to trust a prediction**, even for types of corruption the calibrator never saw. The shuffled-feature control shows this information is genuine.
-- **The benefit is modest on average** (about 1.3% NLL, 18% ECE) and **uneven**: large for noise, useful for weather, negligible for blur and digital, and harmful for heavy pixelation.
+- **The benefit is modest on average** (about 1.3% NLL; 18% lower ECE per condition, but worse ECE when all images are pooled) and **uneven**: large for noise, useful for weather, negligible for blur and digital, and harmful for heavy pixelation.
 - **Hand-crafted quality features can mislead.** When a corruption fools a feature (pixelate looks "sharp"), the calibrator becomes over-confident in exactly the wrong place. This is as important a finding as the average gain.
 - These are associations measured under a fixed, locked protocol, not causal claims.
 
@@ -268,12 +280,20 @@ A possible explanation, which we have not yet tested: pixelation creates sharp e
 - B5 is a margin-only proxy, not the official SMART implementation, and B3 is a PTS-style adaptation, not an exact reproduction.
 - The calibration-time corruptions were generated with adapted code. Motion blur and snow use a NumPy re-implementation of ImageMagick's motion blur, so they are close to, but not identical with, CIFAR-10-C. The final test used the official arrays.
 - The six quality features are simple, hand-crafted descriptors. Richer or learned quality measures might behave differently.
+- The ECE improvement depends on how ECE is measured: it holds per condition but reverses when all held-out images are pooled.
 
 ## Next steps
 
-- Test whether the pixelate failure is caused by the sharpness feature (a clearly labelled post-hoc analysis).
+- Test the pixelate explanation causally, for example by removing the sharpness or noise feature (a clearly labelled post-hoc analysis).
+- Find out why pooled and per-condition ECE disagree.
 - Repeat the study on CIFAR-100-C and ImageNet-C, and with other backbones.
 - Explore quality features that are harder to fool.
+
+---
+
+## Research paper
+
+The full paper (LaTeX, course template structure, 8 pages of main text) is in [`paper/`](paper). Upload the folder to Overleaf and compile `main.tex`. Set `\anonymoustrue` in `main.tex` for the anonymous venue version.
 
 ---
 
@@ -308,6 +328,7 @@ notebooks/   QR_ATS_pipeline.ipynb (GPU), QR_ATS_pipeline_CPU.ipynb, QR_ATS_pipe
 results/     all tables, confidence intervals, decisions, audit, tuning log, protocol lock
 figures/     all figures shown above
 docs/        protocol, interfaces and documentation for each student
+paper/       research paper: main.tex, sections/, references.bib, figures/
 S1_RESULTS/  backbone training logs and curves
 ```
 

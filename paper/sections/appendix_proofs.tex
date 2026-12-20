@@ -1,0 +1,8 @@
+\section{Proofs}
+\label{app:proofs}
+\begin{proof}[Proof of Proposition~\ref{prop:main}]
+(i) By Eq.~\eqref{eq:temp}, $T(x) \in (0.1, 10)$, so $T(x) > 0$. For $j, k$ with $z_j > z_k$ we have $z_j/T(x) > z_k/T(x)$, and since $\exp$ is strictly increasing and the softmax denominator is shared, $p_{\mathrm{cal}}(j \mid x) > p_{\mathrm{cal}}(k \mid x)$. Hence the ordering of classes, and in particular the arg max, is unchanged (ties stay ties).
+
+(ii) Let $a^\star$ be the frozen stage-1 base and $D(\cdot)$ the weighted development NLL. In every stage-2 trial the final layer of $b$ is initialised to zero, so $b \equiv 0$, $\delta \equiv 0$ and, by Eq.~\eqref{eq:temp}, the model computes exactly the temperature of the base; its development NLL at epoch 0 is $D(a^\star)$. Early stopping returns the epoch with the lowest $D$ among all evaluated epochs including epoch 0, so each trial returns a model with $D \le D(a^\star)$. The final selection takes the minimum over trials, which preserves the inequality. The A3 ablation is $a^\star$ itself, so $D(\qrats{}) \le D(\mathrm{A3})$.
+\end{proof}
+The same argument applies to B4 and A2, which share the base. The guarantee concerns the development rows, which contain only seen families; it does not imply any ordering on held-out families.

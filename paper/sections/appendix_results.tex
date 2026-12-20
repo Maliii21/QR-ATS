@@ -1,0 +1,72 @@
+\section{Additional results}
+\label{app:results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/family_nll.pdf}
+\caption{Held-out NLL per corruption family for selected methods (mean $\pm$ std over three seeds; values from Table~\ref{tab:family}). Note the different y-axis ranges per family.}
+\label{fig:family}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Inference latency (median of 50 timed runs after warm-up) on Google Colab with a Tesla T4 GPU; quality features are computed on the CPU with NumPy.}
+\label{tab:latency}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Batch size & Quality features & Calibrator & Classifier & Full pipeline \\
+\midrule
+1 & 0.56\,ms & 0.89\,ms & 3.68\,ms & 4.02\,ms \\
+512 & 109\,ms & 0.95\,ms & 101\,ms & 115\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Held-out NLL per family and per severity, mean $\pm$ std over three seeds.}
+\label{tab:family_sd}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+Method & Noise & Blur & Weather & Digital & Sev.\ 1 & Sev.\ 2 & Sev.\ 3 & Sev.\ 4 & Sev.\ 5 \\
+\midrule
+B0 & 2.656{\tiny$\pm$.090} & 1.490{\tiny$\pm$.055} & .771{\tiny$\pm$.025} & 1.065{\tiny$\pm$.065} & .631{\tiny$\pm$.018} & .937{\tiny$\pm$.028} & 1.355{\tiny$\pm$.044} & 1.856{\tiny$\pm$.061} & 2.698{\tiny$\pm$.096} \\
+B1 & 1.876{\tiny$\pm$.038} & 1.101{\tiny$\pm$.030} & .589{\tiny$\pm$.014} & .799{\tiny$\pm$.038} & .489{\tiny$\pm$.009} & .709{\tiny$\pm$.014} & 1.000{\tiny$\pm$.022} & 1.344{\tiny$\pm$.028} & 1.914{\tiny$\pm$.044} \\
+B2 & 1.594{\tiny$\pm$.040} & .982{\tiny$\pm$.029} & .584{\tiny$\pm$.013} & .746{\tiny$\pm$.028} & .498{\tiny$\pm$.011} & .681{\tiny$\pm$.015} & .914{\tiny$\pm$.023} & 1.181{\tiny$\pm$.028} & 1.608{\tiny$\pm$.039} \\
+B3 & 1.546{\tiny$\pm$.064} & .969{\tiny$\pm$.027} & .565{\tiny$\pm$.012} & .730{\tiny$\pm$.027} & .480{\tiny$\pm$.010} & .666{\tiny$\pm$.015} & .896{\tiny$\pm$.025} & 1.156{\tiny$\pm$.030} & 1.565{\tiny$\pm$.038} \\
+B4 & 1.541{\tiny$\pm$.063} & .969{\tiny$\pm$.028} & .565{\tiny$\pm$.012} & .730{\tiny$\pm$.025} & .480{\tiny$\pm$.010} & .666{\tiny$\pm$.015} & .895{\tiny$\pm$.025} & 1.154{\tiny$\pm$.031} & 1.562{\tiny$\pm$.040} \\
+B5 & 1.580{\tiny$\pm$.034} & .980{\tiny$\pm$.031} & .578{\tiny$\pm$.012} & .741{\tiny$\pm$.029} & .492{\tiny$\pm$.011} & .678{\tiny$\pm$.015} & .912{\tiny$\pm$.019} & 1.175{\tiny$\pm$.023} & 1.592{\tiny$\pm$.026} \\
+A1 & 1.531{\tiny$\pm$.054} & .988{\tiny$\pm$.029} & .562{\tiny$\pm$.013} & .741{\tiny$\pm$.032} & .477{\tiny$\pm$.010} & .671{\tiny$\pm$.015} & .907{\tiny$\pm$.027} & 1.156{\tiny$\pm$.035} & 1.565{\tiny$\pm$.051} \\
+A2 & 1.545{\tiny$\pm$.064} & .968{\tiny$\pm$.028} & .565{\tiny$\pm$.011} & .730{\tiny$\pm$.026} & .480{\tiny$\pm$.010} & .666{\tiny$\pm$.015} & .896{\tiny$\pm$.025} & 1.155{\tiny$\pm$.032} & 1.564{\tiny$\pm$.041} \\
+A3 & 1.542{\tiny$\pm$.067} & .968{\tiny$\pm$.028} & .565{\tiny$\pm$.011} & .730{\tiny$\pm$.026} & .480{\tiny$\pm$.010} & .666{\tiny$\pm$.015} & .895{\tiny$\pm$.025} & 1.155{\tiny$\pm$.032} & 1.562{\tiny$\pm$.041} \\
+\qrats{} & 1.509{\tiny$\pm$.077} & .967{\tiny$\pm$.029} & .550{\tiny$\pm$.011} & .728{\tiny$\pm$.024} & .465{\tiny$\pm$.009} & .656{\tiny$\pm$.016} & .889{\tiny$\pm$.028} & 1.139{\tiny$\pm$.035} & 1.545{\tiny$\pm$.047} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\IfFileExists{figures/reliability.png}{%
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/reliability.png}
+\caption{Reliability diagrams on all held-out images, pooled over the four folds and three seeds (15 bins). Pooled ECE: B0 0.194, B4 0.019, \qrats{} 0.044. Both adaptive methods are over-confident in most bins when pooled, \qrats{} by more (Section~\ref{sec:main}). The isolated \qrats{} bar near confidence 0.1 contains only 2 of about 2.2 million images.}
+\label{fig:reliability}
+\end{figure}}{}
+
+\IfFileExists{figures/severity_curves.png}{%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/severity_curves.png}
+\caption{Macro held-out NLL as a function of corruption severity (mean $\pm$ std over three seeds).}
+\label{fig:severity}
+\end{figure}}{}
+
+\IfFileExists{figures/degradation_examples.png}{%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/degradation_examples.png}
+\caption{One calibration image under each corruption type, clean (left) and severities 1--5.}
+\label{fig:examples}
+\end{figure}}{}

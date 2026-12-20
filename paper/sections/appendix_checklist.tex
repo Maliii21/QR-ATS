@@ -1,0 +1,24 @@
+\section{Reproducibility Checklist}
+\label{app:checklist}
+\begin{enumerate}
+\item \textbf{Claims.} Do the claims in the abstract and introduction match the results and their scope? \textbf{Yes.}
+Justification: every number in the abstract and contributions appears in Tables~\ref{tab:main}--\ref{tab:family} and Figure~\ref{fig:heatmap}; the uneven gains, the failure cases and the pooled-ECE reversal are stated in the abstract.
+\item \textbf{Limitations.} Does the paper discuss its limitations? \textbf{Yes.}
+Justification: see the Limitations section (scope, seeds, baselines, calibration data, descriptors, effect size).
+\item \textbf{Theory.} For each theoretical result, are all assumptions stated and a complete proof given? \textbf{Yes.}
+Justification: Proposition~\ref{prop:main}, with a complete proof in Appendix~\ref{app:proofs}.
+\item \textbf{Experimental details.} Are data splits, hyperparameters, how they were chosen, and the optimizer reported? \textbf{Yes.}
+Justification: Section~\ref{sec:setup} and Appendix~\ref{app:hyper}; every trial is logged in \texttt{results/tuning\_log.csv}.
+\item \textbf{Statistical reporting.} Are error bars or confidence intervals reported, with the number of seeds and how they were computed? \textbf{Yes.}
+Justification: mean $\pm$ sample std over three seeds; paired bootstrap 95\% CIs over 10{,}000 test images with 2{,}000 replicates (Section~\ref{sec:setup}).
+\item \textbf{Compute.} Are the hardware, the time per run and the total compute reported? \textbf{Yes.}
+Justification: Section~\ref{sec:setup} (about 3.7 GPU-hours for the classifiers and under one hour for the rest) and Appendix~\ref{app:results}.
+\item \textbf{Code and data.} Are code and data available, with instructions to reproduce every table and figure? \textbf{Yes.}
+Justification: the repository README gives one command per stage; \texttt{scripts/make\_tables.py} and \texttt{scripts/make\_figures.py} regenerate all tables and figures; checkpoints and caches are linked from the README. The protocol-lock commit is tagged.
+\item \textbf{Licences.} Are existing datasets, models and code credited, with their licences respected? \textbf{Yes.}
+Justification: CIFAR-10 \citep{krizhevsky2009learning}; CIFAR-10-C (CC BY 4.0) and its corruption code (Apache-2.0) \citep{hendrycks2019benchmarking}; frost images and motion-blur code from \texttt{imagecorruptions} (Apache-2.0) \citep{michaelis2019benchmarking}; PyTorch \citep{paszke2019pytorch}.
+\item \textbf{Broader impact.} Are possible negative societal impacts discussed, if any apply? \textbf{Yes.}
+Justification: better-calibrated confidence supports safer use of classifiers, but Section~\ref{sec:analysis} shows that quality-aware calibration can become over-confident on some corruptions; deployments should validate it on the degradations they expect rather than rely on average gains.
+\item \textbf{LLM use.} Is any use of LLMs declared in the LLM-Use Statement? \textbf{Yes.}
+Justification: see the LLM-Use Statement.
+\end{enumerate}
