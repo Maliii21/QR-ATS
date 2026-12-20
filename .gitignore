@@ -275,3 +275,5 @@ Thumbs.db
 
 # Jupyter temporary files
 .ipynb_checkpoints/
+# QR-ATS generated data (S2-S4)
+artifacts/

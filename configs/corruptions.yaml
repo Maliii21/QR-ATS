@@ -1,0 +1,28 @@
+# Student 2 corruption protocol (methodology section 2).
+code_version: qr-ats-cifar-c-adapted-v1
+reference_code: hendrycks/robustness ImageNet-C/create_c/make_cifar_c.py (Apache-2.0)
+frost_images: imagecorruptions package (Apache-2.0)
+base_seed: 2026
+image_seed_rule: sha256("{base_seed}|{split}|{source_id}|{type}|{severity}")[:8]
+assignment:
+  splits: [calibrator_fit, calibrator_dev]
+  one_copy_per_type: true
+  severity_rule: permute source IDs per (split, class, type) with seed [base_seed, split_code, type_index, class]; cycle severities 1..5
+  split_codes: {calibrator_fit: 1, calibrator_dev: 2}
+  expected_rows: 80000
+registry:
+  noise: [gaussian_noise, shot_noise, impulse_noise]
+  blur: [defocus_blur, glass_blur, motion_blur, zoom_blur]
+  weather: [snow, frost, fog, brightness]
+  digital: [contrast, elastic_transform, pixelate, jpeg_compression]
+severities: [1, 2, 3, 4, 5]
+quality_features: [brightness, contrast, sharpness, noise, clipping, blockiness]
+cifar10c:
+  url: https://zenodo.org/records/2535967/files/CIFAR-10-C.tar
+  md5: 56bf5dcef84df0e2308c6dcbcbbd8499
+  licence: CC BY 4.0
+paths:
+  calib_images: artifacts/corruptions/calib_images.npz
+  calib_quality: artifacts/quality/calib_quality.npz
+  test_quality: artifacts/quality/test_quality.npz
+  cifar10c_root: artifacts/CIFAR-10-C
